@@ -1,0 +1,145 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, sans-serif;
+    --surface: #fff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #d7dde5;
+    --accent: #2563eb;
+}
+
+:root.dark {
+    color-scheme: dark;
+    --surface: #242424;
+    --text: #eee;
+    --muted: #bbb;
+    --border: #444;
+    --accent: #555;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem;
+    background: var(--surface);
+    color: var(--text);
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.container {
+    width: min(100%, 960px);
+    margin-inline: auto;
+}
+
+.app-header,
+.input-group {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.app-header {
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+h1,
+p {
+    margin-top: 0;
+}
+
+p,
+.label,
+small {
+    color: var(--muted);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgb(40 100 220 / 35%);
+    outline-offset: 2px;
+}
+
+.input-card,
+.results-grid {
+    padding: 1.25rem;
+    background: var(--surface);
+}
+
+.input-card {
+    margin-bottom: 1.25rem;
+}
+
+.field {
+    flex: 1;
+}
+
+label,
+.label {
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.value {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.binary-rows {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.error-text {
+    margin: 1rem 0 0;
+    color: #dc2626;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+}

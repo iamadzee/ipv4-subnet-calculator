@@ -1,11 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPv4 Subnet Calculator</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <main class="container">
+    <header class="app-header">
+      <div>
+        <h1>IPv4 Subnet Calculator</h1>
+        <p class="subtitle">Instant CIDR network &amp; binary analyzer</p>
+      </div>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark and light mode">
+        Dark Mode
+      </button>
+    </header>
+
     
+    <section class="input-card" aria-label="IP and CIDR Input">
+      <div class="input-group">
+        <div class="field">
+          <label for="ip-input">IPv4 Address</label>
+          <input
+            type="text"
+            id="ip-input"
+            placeholder="e.g. 192.168.1.45 or 192.168.1.45/24"
+            value="192.168.1.45"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field cidr-field">
+          <label for="cidr-select">CIDR Prefix</label>
+          <select id="cidr-select">
+            <option value="24" selected>/24 (255.255.255.0)</option>
+          </select>
+        </div>
+      </div>
+
+
+      <p id="error-message" class="error-text" role="alert" hidden></p>
+    </section>
+
+    <section id="results-section" class="results-grid" aria-label="Subnet Calculation Results">
+      <article class="result-card">
+        <span class="label">Network Address</span>
+        <code id="network-address" class="value">192.168.1.0</code>
+      </article>
+
+      <article class="result-card">
+        <span class="label">Broadcast Address</span>
+        <code id="broadcast-address" class="value">192.168.1.255</code>
+      </article>
+
+      <article class="result-card">
+        <span class="label">Subnet Mask</span>
+        <code id="subnet-mask" class="value">255.255.255.0</code>
+      </article>
+
+      <article class="result-card">
+        <span class="label">Usable Host Range</span>
+        <code id="host-range" class="value">192.168.1.1 – 192.168.1.254</code>
+      </article>
+
+      <article class="result-card">
+        <span class="label">Total Usable Hosts</span>
+        <code id="usable-hosts" class="value">254</code>
+      </article>
+
+      <!-- Full-width card for 32-bit binary views -->
+      <article class="result-card full-width">
+        <span class="label">Binary Representation</span>
+        <div class="binary-rows">
+          <div>
+            <small>IPv4 Address:</small>
+            <code id="ip-binary" class="value">11000000.10101000.00000001.00101101</code>
+          </div>
+          <div>
+            <small>Subnet Mask:</small>
+            <code id="mask-binary" class="value">11111111.11111111.11111111.00000000</code>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
